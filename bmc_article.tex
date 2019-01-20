@@ -1,0 +1,579 @@
+%% BioMed_Central_Tex_Template_v1.06
+%%                                      %
+%  bmc_article.tex            ver: 1.06 %
+%                                       %
+
+%%IMPORTANT: do not delete the first line of this template
+%%It must be present to enable the BMC Submission system to
+%%recognise this template!!
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                     %%
+%%  LaTeX template for BioMed Central  %%
+%%     journal article submissions     %%
+%%                                     %%
+%%          <8 June 2012>              %%
+%%                                     %%
+%%                                     %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% For instructions on how to fill out this Tex template           %%
+%% document please refer to Readme.html and the instructions for   %%
+%% authors page on the biomed central website                      %%
+%% http://www.biomedcentral.com/info/authors/                      %%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%% BioMed Central currently use the MikTex distribution of         %%
+%% TeX for Windows) of TeX and LaTeX.  This is available from      %%
+%% http://www.miktex.org                                           %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% additional documentclass options:
+%  [doublespacing]
+%  [linenumbers]   - put the line numbers on margins
+
+%%% loading packages, author definitions
+
+%\documentclass[twocolumn]{bmcart}% uncomment this for twocolumn layout and comment line below
+\documentclass{bmcart}
+
+%%% Load packages
+%\usepackage{amsthm,amsmath}
+%\RequirePackage{natbib}
+%\RequirePackage[authoryear]{natbib}% uncomment this for author-year bibliography
+\RequirePackage{hyperref}
+\usepackage[utf8]{inputenc} %unicode support
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+} 
+\urlstyle{same}
+%\usepackage[applemac]{inputenc} %applemac support if unicode package fails
+%\usepackage[latin1]{inputenc} %UNIX support if unicode package fails
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                             %%
+%%  If you wish to display your graphics for   %%
+%%  your own use using includegraphic or       %%
+%%  includegraphics, then comment out the      %%
+%%  following two lines of code.               %%
+%%  NB: These line *must* be included when     %%
+%%  submitting to BMC.                         %%
+%%  All figure files must be submitted as      %%
+%%  separate graphics through the BMC          %%
+%%  submission process, not included in the    %%
+%%  submitted article.                         %%
+%%                                             %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%\def\includegraphic{}
+%\def\includegraphics{}
+\graphicspath{{figures/}}
+
+%%% Put your definitions there:
+\startlocaldefs
+\endlocaldefs
+
+
+%%% Begin ...
+\begin{document}
+
+%%% Start of article front matter
+\begin{frontmatter}
+
+\begin{fmbox}
+\dochead{Research}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Enter the title of your article here     %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{A {\it k\/}-mer grammar analysis to uncover maize regulatory architecture}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Enter the authors here                   %%
+%%                                          %%
+%% Specify information, if available,       %%
+%% in the form:                             %%
+%%   <key>={<id1>,<id2>}                    %%
+%%   <key>=                                 %%
+%% Comment or delete the keys which are     %%
+%% not used. Repeat \author command as much %%
+%% as required.                             %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\author[
+   addressref={aff1},                   % id's of addresses, e.g. {aff1,aff2}
+   corref={aff1},                       % id of corresponding address, if any
+   %noteref={n1},                       % id's of article notes, if any
+   email={mm2842@cornell.edu}   % email address
+]{\inits{MKMG}\fnm{Mar{\'\i}a Katherine} \snm{Mej{\'\i}a-Guerra}}
+\author[
+   addressref={aff1,aff2,aff3},
+   email={esb33@cornell.edu}
+]{\inits{ESB}\fnm{Edward S} \snm{Buckler}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Enter the authors' addresses here        %%
+%%                                          %%
+%% Repeat \address commands as much as      %%
+%% required.                                %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\address[id=aff1]{
+  \orgname{Institute for Genomic Diversity, Cornell University}, 
+  \street{175 Biotechnology Building},                     
+  \postcode{14853}                                
+  \city{Ithaca, NY},                              
+  \cny{USA}                                   
+}
+\address[id=aff2]{
+  \orgname{USDA-ARS, Research Geneticist, USDA ARS Robert Holley Center},
+  \postcode{14853}
+  \city{Ithaca, NY},
+  \cny{USA}
+}
+\address[id=aff3]{
+  \orgname{Department of Plant Breeding and Genetics, Cornell University},
+  \street{159 Biotechnology Building},
+  \postcode{14853}
+  \city{Ithaca, NY},                              
+  \cny{USA}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Enter short notes here                   %%
+%%                                          %%
+%% Short notes will be after addresses      %%
+%% on first page.                           %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\begin{artnotes}
+%\note{Sample of title note}     % note to the article
+%\note[id=n1]{Equal contributor} % note, connected to author
+%\end{artnotes}
+
+\end{fmbox}% comment this for two column layout
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% The Abstract begins here                 %%
+%%                                          %%
+%% Please refer to the Instructions for     %%
+%% authors on http://www.biomedcentral.com  %%
+%% and include the section headings         %%
+%% accordingly for your article type.       %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstractbox}
+
+\begin{abstract} % abstract
+\parttitle{Background}
+Only a small percentage of the genome sequence is involved in regulation of gene expression, but to biochemically identify this portion is expensive and laborious. In species like maize, with diverse intergenic regions and lots of repetitive elements, this is an especially challenging problem that limits the use of the data from one line to the other. While regulatory regions are rare, they do have characteristic chromatin contexts and sequence organization (the grammar) with which they can be identified. 
+\parttitle{Results}
+We developed a computational framework to exploit this sequence arrangement. The models learn to classify regulatory regions based on sequence features - {\it k\/}-mers. To do this, we borrowed two approaches from the field of natural language processing: (1) "bag-of-words" which is commonly used for differentially weighting key words in tasks like sentiment analyses, and (2) a vector-space model using word2vec (vector-{\it k\/}-mers), that captures semantic and linguistic relationships between words. We built "bag-of-{\it k\/}-mers" and "vector-{\it k\/}-mers" models that distinguish between regulatory and non-regulatory regions with an average accuracy above 90\%. Our "bag-of-{\it k\/}-mers" achieved higher overall accuracy, while the "vector-{\it k\/}-mers" models were more useful in highlighting key groups of sequences within the regulatory regions.
+\parttitle{Conclusions}
+These models now provide powerful tools to annotate regulatory regions in other maize lines beyond the reference, at low cost and with high accuracy.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% The keywords begin here                  %%
+%%                                          %%
+%% Put each keyword in separate \kwd{}.     %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{keyword}
+\kwd{gene regulatory regions}
+\kwd{machine learning models}
+\kwd{crops genomics}
+\end{keyword}
+
+% MSC classifications codes, if any
+%\begin{keyword}[class=AMS]
+%\kwd[Primary ]{}
+%\kwd{}
+%\kwd[; secondary ]{}
+%\end{keyword}
+
+\end{abstractbox}
+%
+%\end{fmbox}% uncomment this for twcolumn layout
+
+\end{frontmatter}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% The Main Body begins here                %%
+%%                                          %%
+%% Please refer to the instructions for     %%
+%% authors on:                              %%
+%% http://www.biomedcentral.com/info/authors%%
+%% and include the section headings         %%
+%% accordingly for your article type.       %%
+%%                                          %%
+%% See the Results and Discussion section   %%
+%% for details on how to create sub-sections%%
+%%                                          %%
+%% use \cite{...} to cite references        %%
+%%  \cite{koon} and                         %%
+%%  \cite{oreg,khar,zvai,xjon,schn,pond}    %%
+%%  \nocite{smith,marg,hunn,advi,koha,mouse}%%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%% start of article main body
+% <put your article body there>
+
+%%%%%%%%%%%%%%%%
+%% Background %%
+%%
+\section*{Background}
+The majority of sequence polymorphisms that are statistically associated with phenotypic variation (GWAS) lie in the non-genic portion of the genome, where they might play regulatory roles \cite{Wallace2014-wg,Liu2017-hp}. Recently biochemical characterization of the open chromatin space in B73 (the maize reference line), revealed that as much as 40\% of the significant sequence polymorphisms - as identified through variance components analyses – overlap with regions in which regulatory elements are expected \cite{Rodgers-Melnick2016-cy}. These biochemical assays are prohibitively expensive and time consuming at the scale of breeding programs for any crop species. This is even more true for species, such as maize, with high genomic diversity and a high rate of polymorphism.  Similar to other crops, in maize, less than half of the genome sequence is expected to be shared between inbred lines \cite{Lu2015-im}. Building accurate models from expensive data derived from reference line(s) will enable breeders to project that information to other genotypes for use in genomic selection models and to prioritize regions of the genome to edit using strategies such as CRISPR technology \cite{Ajmone-Marsan2016-xd,Poland2015-gd}.
+
+The most common models to annotate a non-coding sequence with a regulatory role is the use of collections of transcription factor binding sites (TFBSs), or "motifs", usually in the form of Position Weight Matrices (PWMs). Collections of PWMs are usually derived from large scale experiments ({\it in-vivo\/} or {\it in-vitro\/}) capable of biochemically characterize the interactions between proteins and the DNA. In plants, only in Arabidopsis, large collections of PWMs describing TF:DNA interactions are available. \cite{Franco-Zorrilla2014-yq,OMalley2016-kt}. For plant regulatory regions, a number of convenient tools to identify "motifs" from sets of sequences, or to identify candidate regulatory regions based on the presence of PWMs  are routinely used in molecular biology relying on Arabidopsis annotations across species \cite{lescot_2002, machanick_bailey_2011}. As a shortcoming "motifs" are elusive, it is common to have experimental data from TF:DNA interactions from which a PWM can not be obtained \cite{zamanighomi_lin_wang_jiang_wong_2017}. When available, PWMs are limited in their application to identify candidate regulatory regions, frequently achieving poor recognition performance \cite{cuellar-partida_buske_mcleay_whitington_noble_bailey_2011, kleftogiannis_kalnis_bajic_2015}.
+
+Most of the experimental and computational approaches used to annotate functional non-coding regions focus on the regulatory role of TFBSs \cite{Natarajan2012-vm,Huminiecki2017-ai}. However, it has been observed that patterns of sequence organization (the grammar) and the chromatin context in which TFBSs are located contribute to the regulatory message \cite{Stringham2013-sl,Stampfel2015-hs,Crocker2015-nw}. For instance, the spatial arrangement of poly(dA:dT) tracts within yeast promoter regions have been identified as causal drivers of transcriptional patterns at comparable levels to TFBSs \cite{Raveh-Sadka2012-zm}. More recently, it was shown that developmental enhancers in {\it Ciona\/} rely on the positioning, arrangement, and space between TFBSs to counterbalance low TFBS affinity \cite{Farley2016-vw}. From this emerging view, it appears that regulatory regions have distinctive features that can be exploited for prediction, identifying enriched key sequences and sequence organization.
+
+The frequency of oligomers of length {\it k\/}({\it i.e.,\/} short {\it k\/}-mers in the size range of TFBS) have been exploited to build supervised models capable of discriminating regulatory regions from random genomic regions, as well as to score sequence variation with few or no assumptions regarding to the role that a given {\it k\/}-mers might play \cite{Yanez-Cuna2013-mm,Lee2011-wn,Lee2015-ik}. The early {\it k\/}-mers count-based classifiers have been improved to count gapped {\it k\/}-mers, allowing exploration of short and long {\it k\/} values without losing power as the total number of {\it k\/}-mers  increases \cite{Ghandi2014-nl}. Some limitations of {\it k\/}-mers frequency-based methods include: (1) they make poor or no use of the {\it k\/}-mers positional relationships in their models, and (2) they perform poorly in the presence of repetitive regions, the frequencies of short size {\it k\/}-mers are misleading, which might hamper the performance of this methods for genomes with high repeat content.
+
+Recently however, a growing set of computational tools using Neural Networks (NNs) have shown success in learning to recognize simple sequence patterns, similar to PWMs.  These approaches have been able to further integrate those patterns into more complex features to discriminate regulatory regions \cite{Alipanahi2015-cg,Zhou2015-ls,Kelley2016-eg}. Generally, the NNs implemented for genomic data are Convolutional Neural Networks (CNNs), a type of architecture that shows state-of-the-art performance for key phrase recognition tasks in Natural Language Processing (NLP), but not Recurrent Neural Networks (RNNs) which are preferred for comprehension of whole sentence semantics given their power in modeling long-span relations \cite{Zhang2016-ia,Yin2017-qg}. Despite their power, CNNs are often implemented in a black-box context and interpretation of their output is challenging; thus it remains unclear how much of their performance is derived from recognizing key motifs, motif relationships, and the general sequence context. For these reasons we choose to implement {\it k\/}-mer approaches rather than CNN’s or RNN’s.
+
+To define sequence arrangements with putative regulatory roles, we analyzed the architecture of regulatory regions at the {\it k\/}-mer level, focusing on weighted individual frequencies and co-occurrences, while considering a genome environment with high repeat content. The core of the analysis builds on machine learning approaches commonly applied in the natural language processing (NLP) community. These methods are easily interpretable and rely on word statistics to recover semantic and syntactic cues \cite{Christopher1999-rc,Mikolov2013-ul,Mikolov2013-il,Taddy2015-co}. We evaluated the accuracy and precision of these approaches with a diverse set of functional genomics experiments to provide a comprehensive description of the regulatory landscape of the maize genome. The software implementation that allows to select control regions, train and test models, is open source and available in a public Bitbucket repository.
+
+\section*{Results}
+\subsection*{Weighted frequencies and co-occurrences of short sequences can accurately discriminate regulatory from random genomic regions}
+To build accurate classifiers we collected a comprehensive set of regions enriched in regulatory function (hereafter, 'regulatory regions'), as identified in B73 (maize reference genome) through different biochemical assays. We included in the open chromatin regions by MNA-seq derived from two tissues \cite{Rodgers-Melnick2016-cy}, binding loci from ChIP-seq peaks of two TFs ({\it i.e.,\/} Homeobox KNOTTED 1 – KN1, bZIP FASCIATED EAR4 – FEA4) \cite{Bolduc2012-av,Pautler2015-xr}, and core promoter regions around TSSs \cite{Alexandrov2009-mw,Soderlund2009-ro,Mejia-Guerra2015-dy} (Additional file 1: Table S1). Because the specific background signals from each individual experiment are not available, regulatory regions were paired with randomly chosen regions controlling for G+C content and genomic distribution. Each group of sequence (regulatory regions and their control) was separated into training and holdout sets for model evaluation. In total we analyzed 52,292,705 base pairs of regulatory regions corresponding to $\sim$2.5\% of the effective genome size of the B73 genome.
+
+The first part of the analysis involved the training of "bag-of-\textit{k}-mers" and "vector-{\it k\/}-mers" models  (Fig. 1). The "bag-of-{\it k\/}-mers" captures information from the {\it k\/}-mer individual frequencies and fits a logistic regression to a matrix filled with the TF*IDF (\textit{i.e.,} the term frequency–inverse document frequency) transformation of the raw counts per sequence \cite{Christopher1999-rc}. Thus, the $\beta$ coefficients of the logistic regression can be interpreted as weights of the contribution of each {\it k\/}-mer to the classifier decision and of its enrichment in regulatory and random regions. By contrast, the "vector-{\it k\/}-mers" captures information from the {\it k\/}-mer co-occurrences by training a shallow NN that learns the probability for each {\it k\/}-mer given its context (window = 5). The output is n-dimensional vectors {\it v\/}\textsubscript{{\it k\/}-mer} – one per {\it k\/}-mer - independently generated for regulatory regions and their respective control ({\textit{V}\textsubscript{\textit{regulatory}}} and {\textit{V}\textsubscript{\textit{random}}}) to denote different geometric spaces containing {\textit{v}\textsubscript{\textit{k}-mer}}. Next, {\textit{V}\textsubscript{\textit{regulatory}}} and {\textit{V}\textsubscript{\textit{random}}} are utilized to determine the likelihood of groups of \textit{k}-mers being observed in regulatory or control regions \cite{Mikolov2013-il, Taddy2015-co}. Put together, these two models aim to learn the importance of key sequence features and sequence feature relationships as descriptors of regulatory architecture.
+
+We choose to compare our models against a "motif" collection approach. For this we used the MEME-ChIP pipeline\cite{machanick_bailey_2011}. In brief, MEME-ChIP combines several of the most popular algorithms of the MEME suite to generate PWMs (\textit{de novo}) in a discriminative mode using the sequences in the training set. MEME-ChIP also scan sequences against a motif database from Arabidopsis \cite{OMalley2016-kt}. The goal of this analysis was to obtain PWMs capable to differentiate between regulatory regions and control to contrast against the models. We obtained five collections, one for each type of regulatory  region, of PWMs, and used it to scan the corresponding holdout sets.
+
+Model performance was measured with several metrics: (1) accuracy, precision, and recall(See Methods and Additional file 2: Table S2), in addition (2) the receiver operating characteristic curve, and the precision recall curve  were plotted and (3) the area under each curve was computed (auROC, auPRC) (Figs. 2A-B and Additional file 3: Supplemental figures S1). First, models were evaluated on balanced holdout sets (\textit{i.e.,} the same number of regulatory and random sequences). The two models perform similarly well, with average accuracy $\sim$90\% and an average difference in accuracy of $\sim$3\% between the two models. Overall, the "bag-of-\textit{k}-mers" model shows better performance for most of the cases, with the "vector-k-mers" models slightly outperforming when \textit{k} is small (\textit{k}=5 and \textit{k}=6) and training datasets are large (\textit{e.g.,} MNA-seq - shoot, root) (Additional file 2: Table S2). The collection of PWMs as an alternative classifier underperformed against all the models, in all the combinations of \textit{k}-size and regulatory regions. Overall, PWMs appear to work better for the identification of TFBSs from TF ChIP-seq data, and for core promoter, than for the open chromatin regions (MNA-seq data) (Additional file 2: Table S2), which is expected given that enrichment of a single or few motifs is usually the landmark of TFs
+The performance of the "bag-of-\textit{k}-mers" models was reliable even at \textit{k} $\geq$ 8, as opposed to similar approaches that rely on raw \textit{k}-mer counts as features to train machine learning classifiers \cite{Lee2011-wn,Liu2017-ac}. The above suggests that the TF*IDF transformation is efficient in alleviating some of the noise inherent to the matrix sparsity that increased with \textit{k}.
+
+To increase the stringency of our evaluation criteria, we measured each models' performance with unbalanced holdout sets in which regulatory regions are outnumbered by random regions by 1 to 10 (Figs. 2C-D and Additional file 3: Supplemental figures S1 C-D). Scaling up the number of random regions did not appreciably change accuracy and auROC values, but the auPRC showed a drop in model performance as the rate of false positive increased. At \textit{k}=8, both models have a desirable precision, $\sim$80-70\%, recovering $\sim$60\% of the relevant regions (\textit{i.e.,} recall rate) for open chromatin and core promoter datasets. The "bag-of-\textit{k}-mers" model works better for prediction of TF binding loci than the "vector-\textit{k}-mers", with the last one displaying an excess of false positives at our aimed recall rate (Additional file 3: Supplemental figures S2). Across a more stringent test, the PWM collections under-performed against all the other models at any given \textit{k}, as a consequence of an increasing in the number of false positives.
+The performance measurement under an unbalanced set suggests that applying extra stringency to the predicted probability, thereby allowing the recovery of $\sim$60\% of the relevant sequences, would result in an acceptable trade-off between sensitivity and specificity for most of the models when non-regulatory regions are in large numbers.
+
+Highly repetitive genomes include an abundance of low-complexity regions. These repetitive regions are expected to carry little information for regulation, and because of their high-frequency, they represent an obstacle to identifying the key elements from raw \textit{k}-mer counts. To empirically determine a complexity threshold for \textit{k}-mers unlikely to have a regulatory role, we examined a collection of regulatory motifs and calculated complexity (as measured with Shannon entropy) for the consensus sequences (Additional file 3: Figure S3). Using this threshold, \textit{k}-mers with low complexity were filtered out to build "bag-of-\textit{k}-mers" models with a reduced vocabulary (filtered), and contrasted against models using the whole vocabulary (full). The difference between the two models at a base pair level is illustrated for the \textit{ga2ox1} first intron recognized by KN1 \cite{Bolduc2012-av,Bolduc2009-yn}. We observed that low complexity regions overlapped with \textit{k}-mers that have a high score from the model trained on the full \textit{k}-mer vocabulary (Fig. 3A). This is different from the filtered model which appears to be in agreement with the ChIP-seq data (Additional file 3: Figure S4). To evaluate the importance of these repetitive sequences in recognizing the regulatory regions, we compared the models with and without low complexity \textit{k}-mers using an unbalanced holdout set and found that both models show almost identical performance for the auROC and non-significant differences for the auPRC (Figs. 3B-C, Additional file 3: Figure S5). This suggests that in general, low complexity \textit{k}-mers in maize do not contribute substantially to the regulatory message. However, for scaling across the genome, controlling for repetitive sequences would be critical for prediction performance and for the extraction of key k-mers that are not frequency-biased.
+
+\subsection*{Models to predict regulatory regions are scalable to the genome-wide space}
+Under the assumption that annotation of non-coding regions would be part of general pipelines, in which $\sim$85\% of the genome should be recognized as repeats and $\sim$5\% as coding sequences, our models for annotating regulatory regions should be limited to $\sim$10\% of the space. Still, it is a challenge to accurately predict a regulatory region using a model that was training in artificial balanced data from a context that might harbor similar sequence composition while surrounded by repetitive elements.
+To gain insights on the behavior of the models at a genome-wide scale, the sequence of chromosome 10 was partitioned into 1,943,698 regions (300 base pairs length) and 115,149 regions that were neither repeats nor coding sequences were selected to be annotated. We used models derived from MNA-seq shoot data applying different levels of stringency for the predicted probabilities (Additional file 4: Table S3). According to the results obtained with unbalanced holdout set, and in order to balance sensitivity and specificity, we determined that the ideal predicted probability cut-off was the one that captures $\sim$60\% of the regions that overlap with the annotated regulatory regions. Under this criteria the "bag-of-\textit{k}-mers" (\textit{k}=8, filtered, probability $\geq$ 0.85) and the "vector-\textit{k}-mers" models (probability $\geq$ 0.95), predicted 38,945 and 41,932 regulatory regions respectively. The high confidence regions classified as regulatory correspond to $\sim$2.2-2.3\% of the total regions from chromosome 10, in line with the expected portion of the genome with a regulatory function.
+
+Next we aimed to annotate the genomes of ZmW22, a maize inbred line, that was recently made public \cite{Springer_2018}. To do so, we choose to annotate the ZmW22 genome using the MNA-seq shoot models, as open chromatin regions are usually a collection of all the regulatory regions in the genome, including promoters and TFBSs. To get a set of "ground truths" to evaluate our results we aligned ZmB73 MNA-seq regions to the ZmW22 genome, and scored windows around the alignment hits with our models. This test allow us to determine how frequently the models were able to recognize a "candidate regulatory region" in their local context, without masking the genome. This analysis evaluated regulatory vs non-regulatory regions to a ratio of 3:20, more than twice than previous presented analysis for the unbalanced holodut set
+
+According to the observations made in the chromosome 10 of ZmB73, we used first the "bag-of-k-mers" (filtered, probability $\geq$ 0.85) to obtain the "candidate regulatory regions". And used on top the "vector-k-mers" to obtain distances of similarities between the candidate regulatory regions and the ZmB73 MNA-seq regions summarizing region with their vector centroid distance. The combined top prediction around each of the "ground truths" resulted in an intersection with the alignment hit in a $\sim$70\% of the cases. Allowing up to three top predictions around each hit, increases to $\sim$77\% of the cases.
+
+\subsection*{Models trained in maize can be used to inspect the regulatory space in related species}
+Transference of functional genomic annotations across diverse maize lines requires models than can preferentially capture conserved features (those common between lines or related species). Consistently, we expect that models that are accurate in related species should also perform well in different maize lines. To gain insights into this we evaluated models trained on TF binding loci and core promoters in two species (sorghum and rice). 
+In order to determine positional preferences among binding loci, we built peak meta-profiles that summarized KN1 models' performance in maize and rice at the base-pair level (Figs. 4A-B). The "bag-of-\textit{k}-mers" model can differentiate between regulatory regions and their control in maize, and in addition can distinguish rice KN1-like (\textit{i.e.,} OSH1) binding sites (\textit{i.e.,} peaks from rice OSH1 ChIP-seq data \cite{Tsuda2014-xc}). On the other hand, the "vector-\textit{k}-mers" cannot differentiate between random regions and regulatory regions in rice, predicting random as regulatory (Additional file 3: Figure S6A). Interestingly, the distributions of regulatory probabilities for random and regulatory regions are noticeable different (Additional file 3: Figure S6B), suggesting that the "vector-\textit{k}-mers" model distinguish between OSH1 peaks and control regions, but not enough to assign greater non-regulatory probability to random regions. In maize, the "bag-of-\textit{k}-mers" model (filtered) shows an slight preference towards the midpoint region versus the edges, while the "vector-\textit{k}-mers" recognizes the whole region without preference for to the middle (Fig. 4A). In rice, the "bag-of-\textit{k}-mers" shows a marked preference near or at the peak midpoint over the flanking (Fig. 4B). This suggests that the "bag-of-\textit{k}-mers" capture a diverse array of features which are enriched at the center of the peak and beyond in maize. However, only the key features that are enriched at the center of the peak appear indeed conserved between the two species. 
+
+For the evaluation of models trained on core promoters we used a balanced holdout set derived from a random sample of sorghum annotated gene models. The positional preferences in core promoters in maize are evident from average \textit{k}-mers weights around the +30 region, in which a TATA-box is expected (Fig. 4C). The same is not observed in Sorghum (Fig. 4D). This likely result from the biased sample of TSS in maize that have a high proportion of TATA+ promoters, even when TATA-less promoter are the majority \cite{Mejia-Guerra2015-dy}. A positional analysis using the "vector-\textit{k}-mers" models did not reveal local enrichment along the sorghum promoter sequences. Yet, the probabilities scores are again different between control sequences and core promoter sequences. The difficulties of the model to identify control regions might be a consequence of the strong differences between the repeat landscape in the non-coding regions between sorghum and maize that is not captured in the maize training set, rather than a lack of similarities between the regulatory regions of the two species.
+Taken together we have shown that classifiers trained in maize can be useful to predict regulatory regions in sorghum and rice, and that features enriched in maize regulatory regions and in the random genomic space (as captured by the models) are of two general types: (1) maize specific and (2) conserved across related species.
+
+\subsection*{Scored vocabularies highlight signatures of regulatory function}
+The methods proposed here were chosen because of the interpretability of the learned features, aiming to better understand the patterns in sequence that characterize regulatory regions. Thus, we focused on scored \textit{k}-mer vocabularies (\textit{k}=8, filtered) as easiest to interpret, and systematically analyzed the tails of the distribution as they concentrated the most informative sequences. Therefore, the largest positive coefficient values (top scored \textit{k}-mers) are indicative of enrichment and the largest negative values (bottom scored \textit{k}-mers) of depletion in regulatory regions. The absolute values from both sides of the score distribution are different, with preference for positive over negative ones, meaning that model's prediction are the result of identifying those \textit{k}-mers that are enriched in regulatory regions rather than depleted ones (or enriched in random regions). We found that properties of the scored \textit{k}-mers obtained from applying an out-of-the-box NLP technique \cite{Mikolov2013-il} are similar to those previously described with sequence kernels developed to analyze vertebrate genomic data \cite{Lee2011-wn,Ghandi2014-nl,Lee2015-ik}.
+
+We observed a bias in the G+C content at the extremes of the score distribution for core promoters (Fig. 5A) and to a lesser extend for open chromatin regions (Figs. 5B-C). The 1\% of the top shows a bimodal distribution, in which a subpopulation of \textit{k}-mers exhibits low G+C content, in contrast to the 1\% of the bottom, and the remaining 98\%. Conversely, the score distribution for TF binding loci shows a general shift of top and bottom tails towards higher G+C contents, in comparison to the remaining 98\% (Additional file 3: Figure S7). These results are in agreement with known roles for high A+T sequences within core promoters related to the TATA elements and high G+C sequences as TF binding sites \cite{Mejia-Guerra2015-dy,Wang2012-mb}. Indeed, when investigated, individual \textit{k}-mers with high A+T content were positionally restricted upstream of the TSS and preferentially on the region defined for the TATA element in maize (Fig. 5D).
+
+The enrichment of MNA-seq regions for \textit{k}-mers with high A+T content (rich A+T \textit{k}-mers) might be derived from signal co-localization between open chromatin regions and core promoters \cite{Rodgers-Melnick2016-cy}. If signal co-localization were sufficient to explain the similarities between open chromatin and core promoter regions, then controlling for distance to annotated genes should remove the signal from rich A+T \textit{k}-mers in distal regions. Yet, controlling for near gene proximal (2kb) the positional constraints remain in both, proximal and distal, regions (Figs. 5E-F). These rich A+T \textit{k}-mers might be part of poly(dA:dT) tracts which can provide an increase in DNA rigidity and are known to be in proximity to regions that are enriched in TFBSs \cite{Dror2016-wv}. In agreement with the positional restriction, rich A+T \textit{k}-mers flank the midpoints where G+C content is high, as expected for the regions that are bound by TFs \cite{Wang2012-mb}, and where the signal for open chromatin regions is concentrated.
+
+In addition to key structural tracts, \textit{k}-mers with the largest positive values for each regulatory category are expected to be enriched for TF motifs. Because the number of experimentally verified maize motifs is limited, we contrasted the top 1\% of positive scored \textit{k}-mers  against two large collections of TF motifs as identified from large scale experiments in the reference plant \textit{Arabidopsis thaliana} (TOMTOM, p-value $<$ 0.001) \cite{Franco-Zorrilla2014-yq,OMalley2016-kt} (Additional file 5: Table S4). For the evaluated experiments we found that the top 1\% of positive \textit{k}-mers are $\sim$threefold more enriched for significant hits against the motif database than expected by chance for all the \textit{k}-mers in the population. The enrichment for the top \textit{k}-mers was statistically significant (hyper-geometric test, p-value $<$ 0.001). Further analyses revealed that \textit{k}-mer scoring is consistent within families of TF binding sites. In particular, motifs  preferentially hit by the top 1\% of positive \textit{k}-mers from FEA4 binding loci (a bZIP transcription factor) correspond to the bZIP/TGA-class, and motifs preferentially hit by \textit{k}-mers enriched in KN1 (a Homeobox transcription factor) correspond to the Homeobox family (Additional file 5: Table S4). Thus, the scored vocabularies produced a comprehensive catalog of \textit{k}-mers with putative structural roles and a collection of \textit{k}-mers similar to TFBSs that constitute signatures of the maize regulatory architecture. 
+
+\subsection*{Sequence similarity in the geometric space reveals a prevalent distinctive \textit{k}-mer organization within regulatory regions}
+The set of highly enriched individually scored sequences, as output from "bag-of-\textit{k}-mers" models, is likely to include groups of \textit{k}-mers that correspond to the same motif, given the degeneracy of TFs binding sites. However, the question arises of how to group \textit{k}-mers that likely share functional roles and constitute single motifs. In NLP, word2vec is an effective method to extract linguistic regularities between words by considering the local context in which they occurs (\textit{e.g.,} apple and oranges might share local contexts as they are words with similar meanings) \cite{Levy2014-xw}. Because vector position in each geometric space is determined from the composition of the local word/\textit{k}-mer context (\textit{i.e.,} neighboring \textit{k}-mers), we can assume that two k-mers that are close (\textit{i.e.,} close in cosine distance) to each other in a geometric space share local sequence similarity (Fig. 6A). Therefore, we used the geometric spaces obtained from the "vector-\textit{k}-mers" models, to extract \textit{k}-mer regularities or \textit{k}-mer organizational 'rules' that differentially arise between regulatory and random regions. Because, the position of \textit{k}-mers between geometric spaces cannot be directly contrasted, we compared the lists of closest \textit{k}-mers for any given \textit{k}-mer in the vocabulary as obtained from the geometric spaces about regulatory and random regions (respectively, {\textit{V}\textsubscript{\textit{regulatory}}} and {\textit{V}\textsubscript{\textit{random}}}).
+
+To illustrate, we compared the representative vector of the \textit{7}-mer \textit{CTATATA} in {\textit{V}\textsubscript{\textit{regulatory}}} (\textit{i.e.,} set of {\textit{v}\textsubscript{\textit{k}-mers}} learned from core promoter regions) and in {\textit{V}\textsubscript{\textit{random}}} (\textit{i.e.,} set of \textit{v}\textsubscript{\textit{k}-mers} learned from random regions used as controls for core promoters). Using \textit{v}\textsubscript{\textit{CTATATA}} we obtained the set of top five closest \textit{v}\textsubscript{\textit{k}-mers} in {\textit{V}\textsubscript{\textit{regulatory}}} and in {\textit{V}\textsubscript{\textit{random}}} and found that \textit{k}-mers from {\textit{V}\textsubscript{\textit{regulatory}}} share more sequence similarity (average edit distance 1.8 vs 4.2 respectively) and have, on average, more positive scores from the respective "bag-of-\textit{k}-mers" model (1.49 vs 0.01) (Fig. 6B). In addition, \textit{k}-mers close to \textit{v}\textsubscript{\textit{CTATATA}} in {\textit{V}\textsubscript{\textit{regulatory}}} share positional constraints that are not recovered from those related in {\textit{V}\textsubscript{\textit{random}}} (Figs. 6C-D). This example shows how the output of the geometric spaces can be exploited to determine groups of similar \textit{k}-mers according to their context. 
+
+To obtain a global view of how many \textit{k}-mers are embedded in different local sequences between regulatory and random regions, we collected for any given \textit{k}-mer (\textit{k}=8) in the vocabulary, the list of the closest similar \textit{k}-mers ranked by cosine similarity from {\textit{V}\textsubscript{\textit{regulatory}}} and {\textit{V}\textsubscript{\textit{random}}}. Next, we contrasted the two ranked lists and determined which \textit{k}-mers show the greatest dissimilarity between regulatory and random regions \cite{Webber2010-yv}. In general, we found that low complexity \textit{k}-mers do not show distinctive organizational 'rules' between regulatory regions and random, reinforcing our view that short repetitive sequences are not important to define the identity of a sequence. We found that, in terms of the number of \textit{k}-mers with different relationships between {\textit{V}\textsubscript{\textit{regulatory}}} and {\textit{V}\textsubscript{\textit{random}}}, "vector-\textit{k}-mers" models derived from TF binding loci ($\sim$45\%) and core promoter regions ($\sim$30\%) result in notably more differentially represented \textit{k}-mers than models derived from open chromatin regions ($\sim$5\%). In all the cases, we observed a similar proportion of \textit{k}-mers enriched and depleted in regulatory regions (as established from the "bag-of-\textit{k}-mers" scores). The results from models trained in open chromatin regions, might represent the heterogeneity of the regions that prevents the model from learning many specific \textit{k}-mer vectors. However, the fact that the classifiers work with great accuracy indicates that even when the differences are less pronounced than for TF binding loci and core promoter regions, they are large enough to distinguish between an open chromatin region and its control. 
+
+We integrated the information obtained from the "bag-of-\textit{k}-mers" and the "vector-\textit{k}-mers" models and found that for the top 1\% of the \textit{k}-mers that are enriched in frequency in regulatory regions there is little overlap between \textit{k}-mers that resemble motifs and \textit{k}-mers that show differential relationships between regulatory regions and random regions. For instance, from the FEA4 models, only 10 out of 103 \textit{k}-mers, that are statistically similar to Arabidopsis motifs, show differential \textit{k}-mer relationships between regulatory and random regions. Such difference might be derived from the proportion of TFBSs that are not similar between Maize and Arabidopsis \textit{cis}-regulatory elements. In summary, we have compiled a regulatory vocabulary that includes a proportion of key k-mers that are enriched in regulatory regions and (1) resemble known motifs, and (2) are embedded in a specific regulatory context.
+
+\section*{Discussion}
+The decreased cost of large scale genotyping and genome assemblies for crops such as maize and related species, has already shown potential to accelerate the breeding process by linking sequence and structural variation to phenotype \cite{Jiao2017-lj}. A majority of functional genetic variation that is important to phenotype is located in the non-coding regions of the genome. This variation is largely untapped because recognizing functional alleles in the non-coding regions of the genome is both expensive and laborious. In humans and other metazoan models, non-coding annotation that allows identification of functional genetic variation has been accelerated over the last decade using two types of analyses: (1) functional analysis from large collections of biochemical assays; and (2) comparative sequence analysis between reference genomes of closely related species \cite{Alexander2010-yf}. Yet, in maize, these two types of analyses are particularly challenging. Large collections of biochemical assays remain prohibitive at the scale necessary to cover maize diversity, which is ~20 times more than the diversity found in humans \cite{Buckler2006-rl}. In addition, comparative sequence analysis requires genome alignment between closely related species, which for maize and its relatives is complicated by the presence of a large number of repetitive sequences in the genome. 
+
+In this study, we introduce a computational framework consisting of two type of machine learning models that can accurately classify regulatory regions obtained from functional genomic experiments and random genomic regions. These approaches were borrowed from the fields of natural language processing and information retrieval, and were explicitly chosen to overcome the challenges of annotating intergenic regions in maize. To address highly repetitive sequences and the role of low-complexity regions in maize non-coding regions the "bag-of-\textit{k}-mers" model relies on first filtering out \textit{k}-mers with low-complexity, and next using a sub-linear function to transform raw \textit{k}-mer frequencies to down weight \textit{k}-mers that are too frequently observed in a group of sequences and in consequence have less power to discriminate between regulatory and non-regulatory regions. In parallel, the "vector-\textit{k}-mers" model learns local \textit{k}-mer organization from \textit{k}-mer co-occurrence frequencies, which in practice results in a geometric space that allows alignment-free comparisons between sequences \cite{Asgari2015-sl}. The simultaneous use of two different approaches adds robustness to the predicted annotations, allowing researchers to contrast or to combine the results of the two types of models.
+
+In most of the functional genomics experiments the expectation is to identify rare instances of a biochemical event (\textit{e.g.,} the locations in the genome in which the chromatin is accessible for enzymatic digestion) versus thousands of instances that represent noise. Learning from imbalanced data occurs frequently in many machine learning applications. However, in machine learning rare instances (in our case regulatory regions) are treated as noise. So, training with the true genomic ratio of regulatory:non-regulatory regions will cause the models to learn non-regulatory features over regulatory ones. In the maize genome, non-regulatory features will be the ones that characterize the most abundant class of repeats. On the other hand training in re-sampled data (balancing the ratio of regulatory:non-regulatory region), generate models that expect a distribution of instances that strongly differs from the genomic distribution of events. We decided to pose the problem in a way that the models could learn features from regulatory regions. Next we used a series of evaluations with "real-world" constraints to adjust the probability cut-offs at which the models predictions are still reliable while taking care of the excess of false positives. We show that the adjustment of the probabilities \textit{a posteriori} and the combined use of the two models allow us to "transfer" annotations from ZmB73 to ZmW22 with reasonable precision.
+
+Because both models are amenable to interpretation, examination of the learned features offers novel insights about key sequence characteristics that can help to build mechanistic hypotheses to be tested at molecular level, and allow comparison of regulatory programs under the same framework. For instance, both types of models suggest that low complexity \textit{k}-mers are not important for regulatory regions in maize. The comparative use of the models shows that TFBSs (\textit{i.e., }FEA4 and KN1) are better predicted with the bag-of-\textit{k}-mers.
+Also, through modeling MNA-seq data we found that open chromatin regions in maize are characteristically organized within poly(dA:dT) tracts flanking G+C rich \textit{k}-mers resembling motifs (Figs. 5A-B). Likewise, from modeling maize KN1 ChIP-seq data and further annotation of regions bound by OSH1, we determined conservation at the center of binding loci for the key individual \textit{k}-mers (Fig. 4B) and a lousy conservation in the pattern of \textit{k}-mer co-occurrences (Additional file 3: Fig S6A). These results suggests that, though the non-coding regions change rapidly across species, the use of sequence models allows alignment-free comparisons to determine regulatory features that are conserved across million years of evolution.
+
+\section*{Conclusions}
+Taken together, our framework can be used beyond the transference of regional annotations, as can easily be extended to evaluate \textit{in silico}, the putative effect of sequence variation (\textit{i.e.,} SNPs, single nucleotide polymorphisms) in regulatory function from the differences in k-mer scores and regulatory probabilities for small groups of \textit{k}-mers.
+
+This work opens many avenues for improving models by adding relevant layers of information. Possible layers to add include: predictions of the 3D structure of regulatory regions, joint modeling of functional genomic data spanning the range of maize diversity to identify general patterns for relevant phenotypes, or even extended across species to build more generalizable models that capture the most conserved features. Furthermore, we expect these annotations to be useful as priors to improve marker assisted technologies such as genomic selection to purge deleterious non-coding sequence variation and to identify targets for genome editing contributing to gene expression dysregulation.
+
+\section*{Methods}
+\subsection*{Definition of maize regulatory regions}
+In the analyses presented throughout this study, we used data sets derived from different functional genomic experiments and obtained from the reference genome (ZmB73 AGPv3, chromosomes 1 to 10) \cite{Schnable2009-qk}. We included in the analysis open chromatin regions in shoot and roots derived from MNA-seq data \cite{Rodgers-Melnick2016-cy}; binding loci for KNOTTED 1 (KN1) and FASCIATED EAR 4 (FEA4) transcription factors from ChIP-seq data \cite{Bolduc2012-av,Pautler2015-xr}, and promoter regions \cite{Alexandrov2009-mw,Soderlund2009-ro,Mejia-Guerra2015-dy} from the intersection of TSSs obtained with CAGE and FLcDNAs (Additional file 1: Table S1). For MNA-seq hotspots, ChIP-seq, we collected sequences of 300 base pairs length symmetrically surrounding the midpoints from the originally defined regions. Similarly, for core promoters, we selected the region between -250;+50 base pairs  surrounding the TSSs.  Each group of regulatory regions was randomly divided between training and holdout sets and reserved for further analyses.
+Training and testing was performed independently for each type of regulatory regions.
+
+To randomly select control regions, we search in the vicinity (maximum in a 100 kb window) around a given regulatory region for a control region that have a matching G+C content and does not overlap with any of the other regulatory region; if no match was found, we removed the vicinity criteria and searched for a G+C matching region in the same chromosome. For the holdout sets we build balanced and unbalanced sets from randomly selecting one, and ten control regions, respectively, for each regulatory one.
+
+\subsection*{Definition of grasses regulatory regions}
+Sorghum (\textit{Sorghum bicolor}) core promoter regions were obtained from the reference genome (v2.1) \cite{Paterson2009-ql} for the coordinates between -250;+50 base pairs surrounding the start position of genes with annotated 5’UTR and a subset of 1000 sequences randomly selected for further analyses. Rice (\textit{Oryza sativa Nipponbare}) KNOTTED 1-like (\textit{i.e.,} OSH1) binding regions were obtained from re-analyzing ChIP-seq experiment starting with the download of raw data from DDBJ (\url{http://www.ddbj.nig.ac.jp/}) (accession numbers DRA000206 and DR000313) corresponding to two biological replicates of immunoprecipitation with $\alpha$-OSH1 and IgG antibodies \cite{Tsuda2014-xc}. Raw reads were mapped against the rice reference genome (IRGSP-1.0 \cite{Paterson2009-ql}), using bowtie v1.1.2 (options -n 2, -l 60, -X 500, --best, --strata, -m 1) \cite{Langmead2009-no} and low quality and duplicated reads were removed using picard (\url{http://broadinstitute.github.io/picard/}) (MarkDuplicates) and samtools (options -F 780, -F 1024, -f 2) \cite{Li2009-zi} MACS v2.1.0 \cite{Zhang2008-lk} was used for peak calling (options -g 3.73e8, -q 0.01) for each of the replicates and 42 peaks with a reproducible absolute summit reserved and further extended to 300 base pairs for downstream analyses. 
+Corresponding control regions were obtained as explained above for maize. Briefly, each reference genome was divided into windows and after removal of sequences overlapping the putative regulatory regions we randomly selected sequences matching G+C content and when possible in the vicinity ($\sim$10 kb) of each of the regulatory sequences.
+
+\subsection*{Preprocessing of sequences}
+Sequences were preprocessed before fitting models. The preprocessing for the "bag-of-\textit{k}-mers" model involves the dividing of each sequence into 1 base pair sliding (overlapping) windows of a given size \textit{k} (\textit{k}-mers) to collect for a sequence of length L (L-\textit{k})+1 \textit{k}-mers. Next, \textit{k}-mers were converted into tokens (\textit{t}) that correspond to collapsed pairs of \textit{k}-mer and their respective reversed complementary. For the "vector-\textit{k}-mers" models, each sequence is described as a collection of "sentences" resulting from walking \textit{k} times and sliding by 1 base pair. Each sentence is broken into ordered non-overlapping new tokens. For testing sentences are divided in neighborhoods to obtain regulatory and non-regulatory likelihoods for groups of \textit{k}-mers 
+
+\subsection*{Calculation of TF*IDF and implementation of the "bag-of-\textit{k}-mers" model}
+Let's define all the sequences in a given set from a functional genomics experiment and its corresponding control regions as a collection \textit{S=$\{$ $s_1$, $s_2$, … $s_n$ $\}$} of individual sequences. Next, for each individual sequence $s_i$ let's define a set of tokens \textit{$T_i$=$\{$ $t_1$, $t_2$, …, $t_n$ $\}$}. All the possible tokens for a given \textit{k} belong to the vocabulary, \textit{Y}. Each $T_i$ is mapped to a list of token weights -\textit{$W_s$}- of size | \textit{Y} | that contains "weights" for each token that occurs in $T_i$, where the "weight" (equation 1) is defined as the product of the token frequency - \textit{f(t)} - in \textit{s}, and its inverse collection frequency - \textit{idf(t)}-. Calculation of TF*IDF were done according to the implementation in the python library scikit-learn v0.19.0 \cite{Pedregosa2011-ok}.
+
+\begin{equation}
+\centering
+\label{eq:tfidf}
+weights(s,t) = f(t) log \frac{1 + |S| }{|s \in S : t \in T| + 1}
+\end{equation}
+
+To generate a "bag-of-\textit{k}-mers" model, each training data set is represented as a \textit{x} matrix, with Ws -list of token weights- as rows, and a list \textit{y} of sequence labels (1 for regulatory regions and 0 for control regions). The "bag-of-\textit{k}-mers" model results from fitting a regression curve, \textit{y = f(x)} (\textit{i.e.,} a logistic regression). The C parameter for the logistic regression was chosen by fivefold cross-validation using a grid search function. Logistic regression and grid search functions as used here correspond to the implementation of the python library scikit-learn v0.19.0 \cite{Pedregosa2011-ok}.
+
+\subsection*{Implementation of "vector-\textit{k}-mers" model}
+To generate "vector-\textit{k}-mers" models we used the implementation of word2vec algorithms from the python library gensim v1.0.0, which fits sequence representations (\textit{k}-mer vectors - {\textit{v}\textsubscript{\textit{k}-mers}}) via Stochastic Gradient Descent (SGD) that aims to optimize an objective function, that implicitly correspond to likelihood for \textit{k}-mer co-occurrences \cite{Rehurek2010-vv,Mikolov2013-il}. Next, as shown for text classification, sequence representations -{\textit{v}\textsubscript{\textit{k}-mers}}- can be turned through inversion via Bayes rule to determine the likelihood of a new sequence of being part of a regulatory region based on its \textit{k}-mer composition \cite{Taddy2015-co}. This classification schema interprets the individual {\textit{v}\textsubscript{\textit{k}-mers}} as components in a composite likelihood approximation that allows classification of sequences without extra modeling or estimation steps. 
+
+In brief, we trained a shallow (one single hidden layer), fully connected neural network aimed to optimize the probability of predicting a given \textit{k}-mer (\textit{k}-mer\textsubscript{target}) from its context, that is from the observation of the co-occurring \textit{k}-mers appearing anywhere within a small window around the target. We ran word2vec with 30 iterations using hierarchical softmax and no negative sampling for each data set (options iter=30, hs=1, negative=0, size=300, min{\_}count=0 and window=5, all others parameters were kept as the defaults) to obtain two independent geometric spaces (a continuous space of sequence representations), one for the regulatory regions ({\textit{V}\textsubscript{\textit{regulatory}}}) and the other for the control regions ({\textit{V}\textsubscript{\textit{random}}}).
+
+For the classification step, we calculated the probability of every new sequence $s_i$ under each sequence representation – {\textit{V}\textsubscript{\textit{regulatory}}} and {\textit{V}\textsubscript{\textit{random}}} – by first calculating the likelihood of every window within a sentence (using the score function from gensim) and the averaging likelihoods to obtain sentence likelihoods. Next, from the matrix of sentence likelihoods by the two categories (\textit{i.e.,} \textit{C}= regulatory and control) we derive the sequence probabilities - {\textit{pV}\textsubscript{\textit{regulatory}}}($s_i$) and {\textit{pV}\textsubscript{\textit{random}}}($s_i$). The category probabilities were calculated via Bayes rule, using as prior $\pi_c$=\textit{1/C}, such that the classification proceeds by assigning the category for which {\textit{pV}\textsubscript{\textit{category}}} ($s_i$) is greater \cite{Taddy2015-co}.
+
+\subsection*{Generation of PWMs collections}
+For any given regulatory region we generated a collection of PWMs using the MEME-ChIP pipeline, in discriminative mode. The PWMs were generated from the same training sets described above. The collection of PWMs were further used to predict on the respective holdout set. To do so, we run FIMO and consider a prediction as "positive" for any sequence with a \textit{p}-value of less than 1e-4 for any of the motifs and a PWM scores greater than log2(10 000)=13.28 bits. This parameters have been defined as "gold-standard" to determine "positive PWMs hits" previously \cite{cuellar-partida_buske_mcleay_whitington_noble_bailey_2011}. The collections of PWMs obtained with MEME-ChIP are available to the community at the Cyverse data store (\url{hhttp://datacommons.cyverse.org/browse/iplant/home/shared/commons_repo/curated/Mejia2019BMCBiology/})
+
+\subsection*{Models evaluation}
+Confusion matrix, and the Receiver Operating Characteristic (ROC) and precision recall (PR) curves were generated using the python library scikit-learn v0.19.0 \cite{Pedregosa2011-ok} and plotted with python matplotlib v2.0.0 \cite{Hunter2007-zt}.
+
+In brief, for each trained model we obtained a confusion matrix from predicting on the holdout data and compared predictions against the true categories to which each region belong. As mentioned for the training, evaluation of the model's performance was made only in data from the same type of regulatory region in which we trained the models. It means, for instance, that only FEA4 data was used for training and evaluation of FEA4 models.
+
+From the confusion matrix we obtained
+\setlength{\leftmargini}{2.5em}
+    \begin{itemize}
+        \item True positives (TP): Regions in which we predicted the regulatory category and truly belong to the regulatory category
+        \item True negatives (TN): Regions in which we predicted the control category and truly belong to the control category
+        \item False positives (FP): Regions in which we predicted the regulatory category, but truly belong to the control category. (Also known as a "Type I error").
+        \item False negatives (FN): Regions in which we predicted the control category, but truly belong to the regulatory category. (Also known as a "Type II error")
+    \end{itemize}
+
+To evaluate the models, we computed from the output of the confusion matrix the following metrics:
+\setlength{\leftmargini}{2.5em}
+	\begin{itemize}
+    	\item Accuracy: (TP+TN)/total regions
+        \item Precision: TP /(TP + FP)
+        \item Recall: TP /(TP + FN)
+	\end{itemize}
+    
+In addition to the metrics derived from the confusion matrix we generated ROC and PR curves for each model. The ROC shows the true positive rate in function of the false positive rate for different decision thresholds (a point, sensitivity, specificity). In a ROC curve, the closer it is to the upper left corner (auROC = 1), the better the performance of the classifier. The PR curve shows the trade-off between precision and recall for different decision threshold. A high area under the curve represents both high recall (low false negative rate) and high precision (low false positive rate). The PR curve is preferred over ROC to measure the performance of a binary classifier under imbalanced datasets \cite{Pedregosa2011-ok}.
+
+\subsection*{Prediction of open chromatin regions in the ZmW22 genome}
+In order to evaluate model performance in the annotation of a non-reference maize genome we used the recently published W22 genome \cite{Springer_2018}. 
+First we collected "ground truths" from aligning MNA-seq regions from B73 to W22 using MUMmer4, a system designed for genome alignments that can handle specie divergent DNA sequence alignments \cite{Delcher_2018}. The hits in the W22 genome that correspond to the corresponding chromosome were considered "truths" or homologous regions. Next, we used the bag-of-\textit{k}-mers models trained in MNAseq data to score overlapping (stride 150 bps) windows (lenght 300 bps) in a region corresponding to 4Kb centered in the hit. We used the vector-\textit{k}-mers models to score each window based on their similarity to B73 MNAseq regions. For this we calculated the mean of the \textit{k}-mers vectors to obtain a "centroid" that summarize each evaluated window to calculate the cosine similarity distance to the centroid vector of the B73 MNAseq regions. The best-scored window was compared against the hits from MUMmer4 and counted as intersecting if at least half of the length of the window was included in the MUMmer4 hit. A file with the coordinates and the predictions from each model as well as the MUMmer4 results are available to the community at the Cyverse data store (\url{http://datacommons.cyverse.org/browse/iplant/home/shared/commons_repo/curated/Mejia2019BMCBiology/})
+
+\subsection*{Calculation of \textit{k}-mer complexity on a TF motifs database}
+The sequence complexity of any \textit{k}-mer was approximated to the Shannon entropy for the symbols succession given by (equation 2). Were \textit{$p_i$} correspond to the probability of appearance of the \textit{i}-th symbol in the \textit{k}-mer.
+
+\begin{equation}
+\centering
+\label{eq:entropy}
+entropy(k-mer) = \sum p_i \log_{2} p_i 
+\end{equation}
+
+To empirically establish a threshold of complexity for \textit{k}-mers within regulatory regions we calculated the \textit{k}-mer complexity for any given \textit{k} and for all the consensus sequences derived from transcription factor (TF) binding models represented as Position Weight Matrices (PWMs) in the HOmo sapiens COmprehensive MOdel COllection (HOCOMOCO) v11 \cite{Kulakovskiy2016-ph}.
+
+\subsection*{Motif enrichment analyses}
+To identify \textit{k}-mers similarity to transcription factor binding sites we used TOMTOM from the MEME suite \cite{Gupta2007-rs} (\url{http://meme-suite.org}) and two collections of \textit{Arabidopsis thaliana} TF binding motifs derived from large-scale experiments \cite{Franco-Zorrilla2014-yq,OMalley2016-kt}. The enrichment was calculated according to (equation 3), in which \textit{N} correspond to the size of the \textit{k}-mer vocabulary, \textit{n} correspond to the 1\% of the \textit{k}-mer vocabulary taking from the top after sorted with the weights obtained from the model, \textit{M} correspond to the number of \textit{k}-mers with a significant hit against a TF motif and \textit{m} to the number of \textit{k}-mers that are in the top 1\% and have a significant hit against a TF motif.
+
+\begin{equation}
+\centering
+\label{eq:enrichment}
+enrichment = \frac{m/n}{M/N}
+\end{equation}
+
+The statistical significance of the enrichment was calculated using the hyper-geometric test, as implemented with the python library scipy 0.18.1 (stats.hypergeom) \cite{Scipy2001-ab}, after applying the Bonferroni correction for multiple testing hypothesis to the $\alpha$ (alpha) value required for statistical significance. 
+
+\section*{Abbreviations}
+\textbf{auPRC:} Area under the precision recall curve 
+\textbf{auROC:} Area under the receiver operating characteristic curve 
+\textbf{CNN:} Convolutional Neural Networks 
+\textbf{NN:} Neural Network 
+\textbf{NLP:} Natural Language Processing 
+\textbf{PWM:} Position Weight Matrix 
+\textbf{RNN:} Recurrent Neural Network 
+\textbf{TF:} Transcription Factor  
+\textbf{TFBS:} Transcription factor binding site 
+\textbf{TF*IDF:} Term frequency * inverse document frequency 
+
+\section*{Declarations}
+
+\subsection*{Ethics approval and consent to participate}
+Not applicable.
+
+\subsection*{Consent to publish}
+Not applicable.
+
+\subsection*{Availability of data and material}
+All the regulatory regions sequences and their controls, as well with the code used to train models and evaluate models' performance are available through a public Bitbucket repository (\url{https://bitbucket.org/bucklerlab/k-mer_grammar/}) and through Cyverse data store (\url{http://datacommons.cyverse.org/browse/iplant/home/shared/commons_repo/curated/Mejia2019BMCBiology/})
+
+\subsection*{Competing interests}
+The authors declare that they have no competing interests.
+
+\subsection*{Funding}
+This work has been funded by NSF Plant Genome Project (IOS \#1238014) and the USDA-ARS. The funding sources had no role in the design of the study, data collection, data analysis, or manuscript writing.
+
+\subsection*{Author's contributions}
+MKMG, Conceptualization, Data curation, Software, Formal analysis,  Methodology, Writing—original draft, Writing—review and editing; ESB, Conceptualization, Supervision, Funding acquisition, Writing—review and editing. Both authors read and approved the final version of the manuscript.
+
+\subsection*{Acknowledgements}
+We thank to the members of the Buckler lab for comments that greatly improved the manuscript. Specially to Sara Miller for her assistance in language editing, and proofreading.
+
+%\nocite{oreg,schn,pond,smith,marg,hunn,advi,koha,mouse}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Backmatter begins here                   %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% * <mm2842@cornell.edu> 2018-03-14T21:06:13.291Z:
+%
+% ^.
+\begin{backmatter}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                  The Bibliography                       %%
+%%                                                         %%
+%%  Bmc_mathpys.bst  will be used to                       %%
+%%  create a .BBL file for submission.                     %%
+%%  After submission of the .TEX file,                     %%
+%%  you will be prompted to submit your .BBL file.         %%
+%%                                                         %%
+%%                                                         %%
+%%  Note that the displayed Bibliography will not          %%
+%%  necessarily be rendered by Latex exactly as specified  %%
+%%  in the online Instructions for Authors.                %%
+%%                                                         %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\bibliographystyle{bmc-mathphys} % Style BST file (bmc-mathphys, vancouver, spbasic).
+\bibliography{bmc_article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                               %%
+%% Figures                       %%
+%%                               %%
+%% NB: this is for captions and  %%
+%% Titles. All graphics must be  %%
+%% submitted separately and NOT  %%
+%% included in the Tex document  %%
+%%                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%
+%% Do not use \listoffigures as most will included as separate files
+
+\section*{Figures}
+	\begin{figure}[h!]
+ 	\caption{\csentence{Schematic of the steps to generate "bag-of-\textit{k}-mers" and "vector-\textit{k}-mers" models.}
+      The workflow shows the steps from data preprocessing to model output. We fitted "bag-of-\textit{k}-mers" and "vector-\textit{k}-mers" models for \textit{k} values between 5 to 10 bp (within the common range in which regulatory elements have been observed). Training and evaluation of both methods happened on the same portion of the data to facilitate comparisons. The common pre-processing step involved the collapsing of complementary \textit{k}-mers as the same token to reduce the noise of \textit{k}-mer counts and the effective vocabulary for feature selection. The final outputs are both the classifiers and learned features.}
+      \end{figure}
+      
+  \begin{figure}[h!]
+  \caption{\csentence{Comparison between models of the precision-recall curves}
+      Comparison of models performance under balanced (\textbf{A - B}) and unbalanced holdout sets (\textbf{C - D}). For each model (\textit{k}=8), the precision recall (PR) curve for all the regulatory datasets are shown, and the corresponding curves for classification of the same holdout set with a collection of PWMs (dotted lines). The PR curve shows the trade-off between precision and recall for different decision threshold. A high area under the curve represents both high recall (low false negative rate) and high precision (low false positive rate). }
+      \end{figure}
+      
+	\begin{figure}[h!]
+  	\caption{\csentence{Low complexity regions do not provide relevant information to discriminate regulatory regions.}
+      \textbf{A}) Annotation at a base pair level of the first 1000 bases pairs of the long intron in the maize gene \textit{ga2ox1} using sequence complexity (Entropy), scores from "bag-of-\textit{k}-mers" models (Full and Filtered), and regulatory probabilities (Probability) from the "vector-\textit{k}-mers" model. Sequence complexity and "bag-of-\textit{k}-mers" scores were calculated using a 1bp sliding window of size \textit{k}. Regulatory probabilities were calculated using a 1bp sliding window of 3*\textit{k} to evaluate co-occurrence of groups of 3 \textit{k}-mers. The evaluated region includes the KN1 ChIP-seq peaks as identified from two biological replicates in developing ears (the center of the peak for each replicate is indicated with a vertical dotted line).
+(\textbf{B}) For all the models tested with KN1 unbalanced holdout set the performance measured as area under the PR curve shows the best performance for the "bag-of-k-mers" models at \textit{k}=8. (\textbf{C}) The PR curve for (\textit{k}=8) "bag-of-\textit{k}-mers" filtering low-complexity k-mers shows similar performance than full 8-mer vocabulary across all the regulatory regions for the different decision threshold.}
+      \end{figure}
+      
+\begin{figure}[h!]
+  \caption{\csentence{Prediction of Core Promoter Regions and TF Binding Loci Across Species.}
+  (\textbf{A})\textit{k}-mer weights derived from a bag-of-\textit{k}-mers" model trained in maize (Zm) KN1 regions were used for the base-pair annotation of KN1 binding loci (blue) and control regions (red).(\textbf{B})  The same weights were used to annotated regions from rice, and to differentiate regions targeted by OSH1 (the functional orthologue of KN1)  \cite{Tsuda2014-xc} (blue) from control regions (red). (\textbf{C})  A "bag-of-\textit{k}-mers" model trained in maize core promoters (Zm) was tested in a set of randomly chosen 1,000 core promoter regions and their respective controls in sorghum (Sb).}
+      \end{figure}      
+
+\begin{figure}[h!]
+  \caption{\csentence{G+C Content Bias is Related to Positional Constrains within Promoters and Open chromatin Regions.}
+      Comparison of the distribution of G+C content across top 1\%, bottom 1\% and remaining 98\% of scored \textit{k}-mer vocabularies (\textit{k}=8, filtered) for (\textbf{A}) core promoters, MNA-seq (\textbf{B}) shoot and (\textbf{C}) root model's results. The positional constraints of \textit{k}-mers with high A+T content on the top 1\% visualized as k-mer's density with respect to a reference point: (\textbf{D}) TSS for core promoters and MNA-seq hotspot middle point for open chromatin regions (\textbf{E}) shoot and (\textbf{F}) root (solid blue lines). Contrasting density plots are shown for corresponding random regions (dotted gray lines).}
+      \end{figure} 
+      
+\begin{figure}[h!]
+  \caption{\csentence{Local Sequence Context Defines Distinctive Groups of\textit{k}-mers Between Regulatory and Random Regions.}
+     (\textbf{A}) Schematic of aligning flanking contexts versus contrasting local sequence composition, as implemented in the "vector-\textit{k}-mer" models in which \textit{k}-mers that share a similar context would be represented by close vectors (\textit{v}\textsubscript{\textit{k}-mers}) in a geometric space. (\textbf{B}) The vector space obtained from core promoters (\textit{V\textsubscript{regulatory}}) and their corresponding control (\textit{V\textsubscript{random}}) define two different groups of closest \textit{k}-mers (cosine similarity) to the 'CTATATA' vector (\textit{v\textsubscript{CTATATA}}). The  group  of  closest \textit{k}-mers in \textit{V\textsubscript{regulatory}},  when  compared  to  the  group  formed  in \textit{V\textsubscript{random}},  are  more  similar  in  sequence (shorter edit distance), and have in average more positive \textit{k}-mer scores from the equivalent "bag-of-\textit{k}-mers" model. This implies a semantic-like relationship between those \textit{k}-mers  in regulatory sequences  versus  random  regions. (\textbf{C}) The  group  of \textit{k}-mers  closest  in  the \textit{V\textsubscript{regulatory}} space  have similar  positional  preferences  (blue  solid  lines)  to  CTATATA  (black  dotted  line)  in  the  region expected  for  the  TATA  element.  (\textbf{D}) In  addition,  the  group  of \textit{k}-mers  closest  in  the \textit{V\textsubscript{random}} (red solid  lines)  do  not  show  similar  positional  constraints  to  CTATATA  (black  dotted  line) do not show positional preferences relative to the TSSs.}
+      \end{figure}  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                               %%
+%% Additional Files              %%
+%%                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Additional Files}
+  \subsection*{Additional file 1 --- Supplementary Tables S1.  (XLSX 37 kb).}
+  \subsection*{Additional file 2 --- Supplementary Tables S2.  (XLSX 79 kb).}
+  \subsection*{Additional file 3 --- Supplementary Figures S1 to S7.  (PDF  1.3 Mb).} 
+  \subsection*{Additional file 4 --- Supplementary Tables S3.  (XLSX 39 kb).}
+  \subsection*{Additional file 5 --- Supplementary Tables S4.  (XLSX 67 kb).}
+
+\end{backmatter}
+
+
+\begin{figure}
+\includegraphics[width=\linewidth]{Figure1}
+\end{figure}
+\pagebreak
+
+\begin{figure}
+\includegraphics[width=\linewidth]{Figure2}
+\end{figure}
+\pagebreak
+
+\begin{figure}
+\includegraphics[width=\linewidth]{Figure3}
+\end{figure}
+\pagebreak
+
+\begin{figure}
+\includegraphics[width=\linewidth]{Figure4}
+\end{figure}
+\pagebreak
+
+\begin{figure}
+\includegraphics[width=\linewidth]{Figure5}
+\end{figure}
+\pagebreak
+
+
+\begin{figure}
+\includegraphics[width=\linewidth]{Figure6}
+\end{figure}
+\pagebreak
+
+\end{document}
